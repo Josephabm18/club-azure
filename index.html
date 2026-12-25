@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Club Azure</title>
+<meta name="claude:search" content="App de un equipo de Haxball: próximos partidos oficiales y amistosos con cuenta regresiva, tablas de cada liga con la plantilla del equipo, goleadores, asistidores, una ficha por jugador con sus equipos, goles y partidos, y ranking de Balón de Oro. Los datos salen de un archivo aparte. Fondo azul con una cancha de Haxball dibujada, pensada para celular.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1322);--ink:light-dark(#0e1830,#e8eefb);--mut:light-dark(#5a6680,#97a5c4);
+--az:#0a5bd8;--az2:light-dark(#e8f0fd,#13213b);--line:light-dark(#dbe3f1,#22324f);--card:light-dark(#ffffff,#101c31);
+--acc:#ff5b3a;--ok:light-dark(#0f8a4b,#4fd18b);--grass:#6c9a52;--grass2:#629149}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h2{font-size:28px;margin:28px 0 12px}
+h3{font-size:20px}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;background:var(--az);color:#fff;font-weight:600}
+button.ghost{background:transparent;color:light-dark(#0a5bd8,#8db6ff);border:1.5px solid light-dark(#0a5bd8,#8db6ff)}
+:root[data-theme=dark] button.ghost{color:#8db6ff;border-color:#8db6ff}
+button.del{background:transparent;color:var(--acc);border:1.5px solid var(--acc);min-height:36px;padding:0 10px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);width:100%}
+label{font-size:14px;color:var(--mut);display:grid;gap:4px}
+a{color:light-dark(#0a5bd8,#8db6ff)}
+:root[data-theme=dark] a{color:#8db6ff}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}
+
+header{background:var(--az);color:#fff}
+.top{display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:10px}
+.top h1{font-size:34px;font-weight:800}
+.top small{display:block;opacity:.85;font-size:14px}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:0}
+nav button{background:transparent;color:#cfe0ff;border-radius:10px 10px 0 0;flex:none;padding:0 14px}
+nav button[aria-current=true]{background:var(--bg);color:var(--ink)}
+
+.hero{background:var(--az);color:#fff;padding-bottom:28px}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center}
+@media(max-width:760px){.hero-in{grid-template-columns:minmax(0,1fr)}}
+.kicker{font-size:15px;opacity:.9}
+.vs{font-family:"Barlow Condensed";font-size:44px;font-weight:800;line-height:1;margin:6px 0}
+.cd{display:flex;gap:10px;margin:14px 0}
+.cd div{background:rgba(255,255,255,.14);border-radius:12px;padding:8px 12px;text-align:center;min-width:64px}
+.cd b{display:block;font-family:"Barlow Condensed";font-size:34px;line-height:1}
+.cd span{font-size:13px;opacity:.85}
+.hero a{color:#fff}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--acc);color:#fff}
+.tag.am{background:#ffd23f;color:#3a2c00}
+.pitch{width:100%;height:auto;display:block;border-radius:14px}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.match{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.match:last-child{border-bottom:0}
+.when{font-size:14px;color:var(--mut)}
+.score{font-family:"Barlow Condensed";font-size:28px;font-weight:800}
+.w{color:var(--ok)}.l{color:var(--acc)}
+.sub{font-size:14px;color:var(--mut)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
+.seg button{background:var(--az2);color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--az);color:#fff}
+
+table{border-collapse:collapse;width:100%}
+th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.t,th.t{text-align:left;white-space:normal}
+tr.us td{background:var(--az2);font-weight:700}
+
+.rank{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.rank:last-child{border-bottom:0}
+.pos{font-family:"Barlow Condensed";font-weight:800;font-size:22px;color:var(--mut)}
+.rank:first-child .pos{color:var(--acc)}
+.bar{height:6px;border-radius:9px;background:var(--az);margin-top:4px}
+.big{font-family:"Barlow Condensed";font-weight:800;font-size:24px}
+
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.row>*{flex:1 1 140px}
+.row>button{flex:0 0 auto}
+.note{font-size:14px;color:var(--mut);margin:6px 0}
+.warn{background:light-dark(#fff3ee,#2a1712);border:1px solid var(--acc);border-radius:12px;padding:10px 12px;margin:12px 0;font-size:15px}
+.ej{font-size:12px;font-weight:600;color:var(--acc)}
+.hide{display:none!important}
+.equipo{font-weight:600;margin:2px 0}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:4px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px}
+summary::before{content:"▸";color:var(--az)}
+details[open] summary::before{content:"▾"}
+summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.squad{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px;padding:0;list-style:none}
+.squad li{background:var(--az2);border-radius:99px;padding:4px 12px;font-size:15px}
+.adm-pl{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,.7fr));gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.adm-pl input{min-height:40px;padding:6px}
+dialog{border:0;border-radius:16px;padding:18px;width:min(640px,94vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(5,15,40,.55)}
+button.name{background:none;color:inherit;border:0;border-radius:6px;min-height:0;padding:4px 0;margin:-4px 0;font-weight:700;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.squad button{background:none;color:inherit;border-radius:99px;min-height:36px;padding:0 12px;font-size:15px;font-weight:500}
+.squad li:has(button){padding:0}
+.pls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-top:12px}
+.pl{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;display:grid;gap:2px;align-content:start;font-weight:400}
+.pl:hover{border-color:var(--az)}
+.pl b{font-size:18px}
+.dhead{display:flex;gap:12px;align-items:start}
+.dhead h2{margin:0;flex:1;font-size:32px;overflow-wrap:anywhere}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.nums div{background:var(--az2);border-radius:12px;padding:8px 4px;text-align:center}
+.nums b{display:block;font-family:"Barlow Condensed";font-size:32px;line-height:1}
+.nums span{font-size:13px;color:var(--mut)}
+dialog h3{margin:18px 0 6px}
+dialog{max-height:88vh;overflow-y:auto}
+footer{margin:40px 0 24px;font-size:13px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap top">
+  <svg width="52" height="60" viewBox="0 0 52 60" aria-hidden="true"><path d="M26 2 48 9v20c0 14-10 24-22 29C14 53 4 43 4 29V9z" fill="#fff"/><path d="M26 7 43 12.5V29c0 11-7.5 19-17 23.5C16.5 48 9 40 9 29V12.5z" fill="#0a5bd8"/><circle cx="26" cy="29" r="9" fill="#fff"/><circle cx="26" cy="29" r="4" fill="#ff5b3a"/></svg>
+  <div style="flex:1"><h1>Club Azure</h1><small>Equipo de Haxball</small></div><a id="discord" class="hide" href="#" target="_blank" rel="noopener" style="color:#fff;font-weight:600">Discord</a>
+ </div>
+ <div class="wrap"><nav id="nav" aria-label="Secciones"></nav></div>
+</header>
+
+<main>
+ <section id="v-inicio">
+  <div class="hero"><div class="wrap hero-in">
+   <div id="next"><p class="kicker">Cargando partidos…</p></div>
+   <svg class="pitch" viewBox="0 0 420 220" role="img" aria-label="Cancha de Haxball">
+    <rect width="420" height="220" rx="14" fill="#6c9a52"/>
+    <g fill="#629149"><rect x="40" y="20" width="42" height="180"/><rect x="124" y="20" width="42" height="180"/><rect x="208" y="20" width="42" height="180"/><rect x="292" y="20" width="42" height="180"/></g>
+    <g fill="none" stroke="#c7e3b6" stroke-width="3"><rect x="40" y="20" width="340" height="180"/><line x1="210" y1="20" x2="210" y2="200"/><circle cx="210" cy="110" r="32"/></g>
+    <g fill="none" stroke="#fff" stroke-width="3"><path d="M40 82h-20v56h20"/><path d="M380 82h20v56h-20"/></g>
+    <g stroke="#000" stroke-width="2.5"><circle cx="150" cy="80" r="13" fill="#2f7bff"/><circle cx="120" cy="140" r="13" fill="#2f7bff"/><circle cx="185" cy="128" r="13" fill="#2f7bff"/><circle cx="265" cy="95" r="13" fill="#ff5b3a"/><circle cx="300" cy="150" r="13" fill="#ff5b3a"/><circle cx="330" cy="70" r="13" fill="#ff5b3a"/><circle cx="214" cy="118" r="7" fill="#fff"/></g>
+    <g font-family="Barlow Condensed" font-weight="700" font-size="13" fill="#fff" text-anchor="middle"><text x="150" y="85">10</text><text x="120" y="145">7</text><text x="185" y="133">9</text></g>
+   </svg>
+  </div></div>
+  <div class="wrap">
+   <div id="msgbox"></div>
+   <div class="grid2" style="margin-top:20px">
+    <div class="card"><h3>Próximos partidos</h3><div id="home-up"></div></div>
+    <div class="card"><h3>Último resultado</h3><div id="home-last"></div><h3 style="margin-top:16px">Balón de Oro</h3><div id="home-bo"></div></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="v-partidos" class="wrap hide">
+  <h2>Partidos</h2>
+  <div class="seg" id="mfilter"></div>
+  <div class="grid2">
+   <div><div class="card"><h3>Próximos</h3><div id="m-up"></div></div><div class="card hide" id="tbd-card" style="margin-top:16px"><h3>Falta fijar la hora</h3><div id="m-tbd"></div></div></div>
+   <div class="card"><h3>Resultados</h3><div id="m-past"></div></div>
+  </div>
+ </section>
+
+ <section id="v-ligas" class="wrap hide">
+  <h2>Ligas</h2>
+  <div class="grid2" id="leagues"></div>
+ </section>
+
+ <section id="v-ranking" class="wrap hide">
+  <h2>Rankings</h2>
+  <div class="seg" id="rfilter"></div>
+  <p class="note">Balón de Oro: 3 puntos por gol, 2 por asistencia, 5 por ser figura y 1 por partido jugado. Cuentan los partidos que tienen informe con goles y asistencias en Discord. Solo salen jugadores del club, no los que jugaron de paso.</p>
+  <div class="grid2">
+   <div class="card"><h3>Balón de Oro</h3><div id="r-bo"></div></div>
+   <div class="card"><h3>Goleadores</h3><div id="r-g"></div></div>
+   <div class="card"><h3>Asistidores</h3><div id="r-a"></div></div>
+   <div class="card"><h3>Más veces figura</h3><p class="note">Veces que fue el mejor del partido (MVP).</p><div id="r-n"></div></div>
+  </div>
+ </section>
+
+ <section id="v-jugadores" class="wrap hide">
+  <h2>Jugadores</h2>
+  <label for="p-q">Buscar por nick<input id="p-q" type="search" maxlength="40" autocomplete="off"></label>
+  <div class="seg" id="pfilter" style="margin-top:12px"></div>
+  <p class="note" id="p-count" aria-live="polite"></p>
+  <div class="pls" id="p-list"></div>
+ </section>
+
+ <dialog id="ficha" aria-labelledby="f-nick"><div id="f-body"></div></dialog>
+
+ <div class="wrap"><footer id="pie">Club Azure · Haxball</footer></div>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S = { D: null, mf: 'todos', rf: 'todos', pf: 'todos', q: '' };
+const TABS = [['inicio','Inicio'],['partidos','Partidos'],['ligas','Ligas'],['jugadores','Jugadores'],['ranking','Rankings']];
+
+function show(t){
+  if(!TABS.some(x=>x[0]===t)) t='inicio';
+  TABS.forEach(([k])=>$('v-'+k).classList.toggle('hide',k!==t));
+  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===t));
+}
+$('nav').innerHTML = TABS.map(([k,l])=>`<button data-t="${k}">${l}</button>`).join('');
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b) location.hash=b.dataset.t;});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1)||'inicio');
+
+const D = () => S.D || {ligas:[],jugadores:[],partidos:[],club:{}};
+const club = () => D().club?.nombre || 'Club Azure';
+const fmtDate = iso => { const d=new Date(iso); if(isNaN(d)) return ''; return d.toLocaleDateString('es-PE',{weekday:'short',day:'numeric',month:'short'})+' · '+d.toLocaleTimeString('es-PE',{hour:'numeric',minute:'2-digit'}); };
+const lgName = id => D().ligas.find(l=>l.id===id)?.nombre || '';
+const teamOf = m => (m.tipo==='oficial' && D().ligas.find(l=>l.id===m.liga)?.equipo) || club();
+const when = m => {
+  const d=new Date(m.fecha), j=m.jornada||'';
+  if(m.precision==='jornada'||!m.fecha||isNaN(d)) return j;
+  const f=m.precision==='dia' ? d.toLocaleDateString('es-PE',{day:'numeric',month:'short'}) : fmtDate(m.fecha);
+  return j ? f+' · '+j : f;
+};
+const plName = id => D().jugadores.find(p=>p.id===id)?.nick || id || 'Jugador';
+const tag = m => m.tipo==='amistoso' ? '<span class="tag am">Amistoso</span>' : '<span class="tag">Oficial</span>';
+const now = () => Date.now();
+const upcoming = () => D().partidos.filter(m=>!m.jugado && new Date(m.fecha).getTime() > now()-2*3600e3).sort((a,b)=>new Date(a.fecha)-new Date(b.fecha));
+const toFix = () => D().partidos.filter(m=>!m.jugado && !m.fecha);
+const played = () => D().partidos.filter(m=>m.jugado).sort((a,b)=>new Date(b.fecha)-new Date(a.fecha));
+const empty = t => `<p class="note">${t}</p>`;
+
+function gcal(m){
+  const d=new Date(m.fecha); if(isNaN(d)) return '';
+  const f=x=>x.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const e=new Date(d.getTime()+3600e3);
+  const title=`${teamOf(m)} vs ${m.rival} (${m.tipo==='amistoso'?'amistoso':'oficial'})`;
+  const det=m.tipo==='oficial'&&lgName(m.liga)?lgName(m.liga)+' · Haxball':'Haxball';
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+f(d)+'/'+f(e)+'&details='+encodeURIComponent(det);
+}
+
+function matchRow(m, withCal){
+  const lg = m.tipo==='oficial' && lgName(m.liga) ? ' · '+esc(lgName(m.liga)) : '';
+  let right='', extra='';
+  if(m.jugado){
+    const gf=+m.gf||0, gc=+m.gc||0, r=gf>gc?'w':gf<gc?'l':'';
+    right=`<span class="score ${r}">${gf}-${gc}</span>`;
+    const g=(m.stats||[]).filter(s=>(+s.g||0)>0).map(s=>esc(plName(s.jugador))+((+s.g>1)?' x'+(+s.g):''));
+    if(g.length) extra+=`<div class="sub">Goles: ${g.join(', ')}</div>`;
+    if(m.figura) extra+=`<div class="sub">Figura: ${esc(plName(m.figura))}</div>`;
+  } else if(withCal && m.fecha){
+    right=`<a href="${esc(gcal(m))}" target="_blank" rel="noopener">Agendar</a>`;
+  }
+  return `<div class="match">${tag(m)}<div><b>${esc(teamOf(m))} vs ${esc(m.rival)}</b><div class="when">${esc(when(m))}${lg}</div>${extra}</div>${right}</div>`;
+}
+
+let cdTarget=null;
+function renderNext(){
+  const n=upcoming()[0];
+  if(!n){ $('next').innerHTML=`<p class="kicker">Próximo partido</p><div class="vs">Sin partidos por ahora</div><p class="kicker">Cuando haya un oficial o amistoso, aparece aquí con la cuenta regresiva.</p>`; cdTarget=null; return; }
+  const lg = n.tipo==='oficial' && lgName(n.liga) ? esc(lgName(n.liga))+' · ' : '';
+  $('next').innerHTML=`<p class="kicker">Próximo partido · ${n.tipo==='amistoso'?'Amistoso':'Oficial'}</p>
+   <div class="vs">${esc(teamOf(n))} vs ${esc(n.rival)}</div>
+   <p class="kicker">${lg}${esc(when(n))}</p>
+   <div class="cd" id="cd"><div><b id="cd-d">0</b><span>días</span></div><div><b id="cd-h">0</b><span>horas</span></div><div><b id="cd-m">0</b><span>min</span></div><div><b id="cd-s">0</b><span>seg</span></div></div>
+   <a href="${esc(gcal(n))}" target="_blank" rel="noopener">Agregar a mi Google Calendar para que me avise</a>`;
+  cdTarget=new Date(n.fecha).getTime(); tick();
+}
+function tick(){
+  if(!cdTarget||!$('cd-d')) return;
+  let s=Math.max(0,Math.floor((cdTarget-now())/1000));
+  if(s===0){ $('cd').innerHTML='<div><b>¡Ya!</b><span>a jugar</span></div>'; cdTarget=null; return; }
+  $('cd-d').textContent=Math.floor(s/86400); s%=86400;
+  $('cd-h').textContent=Math.floor(s/3600); s%=3600;
+  $('cd-m').textContent=Math.floor(s/60);
+  $('cd-s').textContent=s%60;
+}
+setInterval(tick,1000);
+
+function stats(filter){
+  const T={};
+  D().jugadores.forEach(p=>T[p.id]={id:p.id,g:0,a:0,pj:0,mvp:0,nsum:0,nc:0});
+  played().filter(m=>filter==='todos'||m.tipo===filter).forEach(m=>{
+    (m.stats||[]).forEach(s=>{
+      const t=T[s.jugador]; if(!t) return;
+      t.pj++; t.g+=+s.g||0; t.a+=+s.a||0;
+      const n=+s.nota; if(n>0){t.nsum+=n;t.nc++;}
+    });
+    if(m.figura&&T[m.figura]) T[m.figura].mvp++;
+  });
+  return Object.values(T).map(t=>({...t,bo:t.g*3+t.a*2+t.mvp*5+t.pj,avg:t.nc?t.nsum/t.nc:0}));
+}
+function rankList(rows,key,fmt,max=10){
+  rows=rows.filter(r=>r[key]>0).sort((a,b)=>b[key]-a[key]||b.bo-a.bo).slice(0,max);
+  if(!rows.length) return empty('Todavía no hay datos.');
+  const top=rows[0][key]||1;
+  return rows.map((r,i)=>`<div class="rank"><span class="pos">${i+1}</span><div><button class="name" data-p="${esc(r.id)}">${esc(plName(r.id))}</button><div class="bar" style="width:${Math.max(4,Math.round(r[key]/top*100))}%"></div></div><span class="big">${fmt(r)}</span></div>`).join('');
+}
+
+function render(){
+  renderNext();
+  const up=upcoming(), pl=played();
+  $('home-up').innerHTML = up.slice(0,4).map(m=>matchRow(m,true)).join('') || empty('No hay partidos programados.');
+  $('home-last').innerHTML = pl[0] ? matchRow(pl[0]) : empty('Aún no hay resultados.');
+  $('home-bo').innerHTML = rankList(stats('todos'),'bo',r=>r.bo+' pts',3);
+
+  const mf=S.mf, ok=m=>mf==='todos'||m.tipo===mf;
+  $('mfilter').innerHTML=[['todos','Todos'],['oficial','Oficiales'],['amistoso','Amistosos']].map(([k,l])=>`<button data-f="${k}" aria-pressed="${k===mf}">${l}</button>`).join('');
+  $('m-up').innerHTML = up.filter(ok).map(m=>matchRow(m,true)).join('') || empty('No hay partidos programados.');
+  const tb=toFix().filter(ok);
+  $('tbd-card').classList.toggle('hide',!tb.length);
+  $('m-tbd').innerHTML = tb.map(m=>matchRow(m)).join('');
+  $('m-past').innerHTML = pl.filter(ok).map(m=>matchRow(m)).join('') || empty('Aún no hay resultados.');
+
+  const norm=s=>String(s||'').trim().toLowerCase();
+  $('leagues').innerHTML = D().ligas.map(l=>{
+    const rows=(l.tabla||[]).map(r=>({...r,pts:(+r.g||0)*3+(+r.e||0),dg:(+r.gf||0)-(+r.gc||0)})).sort((a,b)=>b.pts-a.pts);
+    const pos=rows.findIndex(r=>norm(r.equipo)===norm(l.equipo||club()));
+    const body=rows.map((r,i)=>`<tr class="${i===pos?'us':''}"><td>${i+1}</td><td class="t">${esc(r.equipo)}</td><td>${+r.pj||0}</td><td>${+r.g||0}</td><td>${+r.e||0}</td><td>${+r.p||0}</td><td>${r.dg>0?'+':''}${r.dg}</td><td><b>${r.pts}</b></td></tr>`).join('');
+    const nx=up.find(m=>m.tipo==='oficial'&&m.liga===l.id);
+    const sq=l.plantilla||[], sn=+l.sinNombre||0;
+    const squad=sq.length?`<details><summary>Plantilla (${sq.length+sn})</summary><ul class="squad">${sq.map(id=>`<li><button data-p="${esc(id)}">${esc(plName(id))}</button></li>`).join('')}</ul>${sn?`<p class="note">Hay ${sn} más que Discord no muestra con nombre.</p>`:''}</details>`:'';
+    const table=rows.length?`<div class="scroll"><table><thead><tr><th>#</th><th class="t">Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>DG</th><th>Pts</th></tr></thead><tbody>${body}</tbody></table></div>`:`<p class="note">${esc(l.nota||'Sin tabla todavía.')}</p>`;
+    return `<div class="card"><h3>${esc(l.nombre)}</h3><p class="equipo">Jugamos como ${esc(l.equipo||club())}</p><p class="sub">${pos>=0?`Vamos ${pos+1}.º de ${rows.length}`:''}${nx?` · Próximo: vs ${esc(nx.rival)}, ${esc(fmtDate(nx.fecha))}`:''}</p>${table}${squad}</div>`;
+  }).join('') || empty('No hay ligas cargadas.');
+
+  renderPlayers();
+  const rf=S.rf, st=stats(rf);
+  $('rfilter').innerHTML=[['todos','Todos los partidos'],['oficial','Solo oficiales'],['amistoso','Solo amistosos']].map(([k,l])=>`<button data-f="${k}" aria-pressed="${k===rf}">${l}</button>`).join('');
+  $('r-bo').innerHTML=rankList(st,'bo',r=>r.bo+' pts');
+  $('r-g').innerHTML=rankList(st,'g',r=>r.g);
+  $('r-a').innerHTML=rankList(st,'a',r=>r.a);
+  $('r-n').innerHTML=rankList(st,'mvp',r=>r.mvp);
+}
+$('mfilter').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.mf=b.dataset.f;render();}});
+$('rfilter').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.rf=b.dataset.f;render();}});
+
+/* ---------- jugadores ---------- */
+const plain = s => String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[∆Δ]/g,'a').replace(/ø/gi,'o').toLowerCase();
+const leaguesOf = id => D().ligas.filter(l=>(l.plantilla||[]).includes(id));
+const plural = (n,a,b) => n+' '+(n===1?a:b);
+function renderPlayers(){
+  const st=stats('todos').sort((a,b)=>b.bo-a.bo||plName(a.id).localeCompare(plName(b.id),'es')), pf=S.pf, q=plain(S.q.trim());
+  $('pfilter').innerHTML=[['todos','Todos'],...D().ligas.map(l=>[l.id,l.equipo||l.nombre])].map(([k,l])=>`<button data-f="${esc(k)}" aria-pressed="${k===pf}">${esc(l)}</button>`).join('');
+  const rows=st.filter(r=>(pf==='todos'||leaguesOf(r.id).some(l=>l.id===pf)) && plain(plName(r.id)).includes(q));
+  $('p-count').textContent=plural(rows.length,'jugador','jugadores')+'. Toca uno para ver su ficha.';
+  $('p-list').innerHTML=rows.map(r=>`<button class="pl" data-p="${esc(r.id)}"><b>${esc(plName(r.id))}</b><span class="sub">${esc(leaguesOf(r.id).map(l=>l.equipo).join(', ')||'Sin equipo de liga ahora')}</span><span class="sub">${r.pj?plural(r.g,'gol','goles')+' · '+plural(r.a,'asistencia','asistencias'):'Sin estadísticas todavía'}</span></button>`).join('') || empty('No encontré a nadie con ese nick.');
+}
+function openPlayer(id){
+  const p=D().jugadores.find(x=>x.id===id); if(!p) return;
+  const all=stats('todos').filter(r=>r.bo>0).sort((a,b)=>b.bo-a.bo), t=stats('todos').find(r=>r.id===id), rank=all.filter(r=>r.bo>t.bo).length+1;
+  const ms=played().map(m=>({m,s:(m.stats||[]).find(s=>s.jugador===id),f:m.figura===id})).filter(x=>x.s||x.f);
+  const by={};
+  ms.forEach(({m,s,f})=>{ const k=m.tipo==='amistoso'?'Amistosos':teamOf(m), o=by[k]||(by[k]={pj:0,g:0,a:0,f:0}); if(s){o.pj++;o.g+=+s.g||0;o.a+=+s.a||0;} if(f)o.f++; });
+  const lgs=leaguesOf(id);
+  $('f-body').innerHTML=`<div class="dhead"><h2 id="f-nick">${esc(p.nick)}</h2><button class="ghost" id="f-close">Cerrar</button></div>
+   ${(p.roles||[]).length?`<p class="sub" style="margin:4px 0 0">${esc(p.roles.join(' · '))}</p>`:''}
+   <div class="nums"><div><b>${t.g}</b><span>goles</span></div><div><b>${t.a}</b><span>asist.</span></div><div><b>${t.mvp}</b><span>MVP</span></div><div><b>${t.pj}</b><span>partidos</span></div></div>
+   ${t.bo?`<p style="margin:0"><b>${rank}.º en el Balón de Oro</b> con ${t.bo} puntos.</p>`:''}
+   <h3>Equipos donde juega</h3>
+   ${lgs.length?`<table><tbody>${lgs.map(l=>`<tr><td class="t"><b>${esc(l.equipo)}</b></td><td class="t">${esc(l.nombre)}</td></tr>`).join('')}</tbody></table>`:empty('No está en ninguna plantilla de liga ahora.')}
+   ${ms.length?`<h3>Números por equipo</h3><table><thead><tr><th class="t">Equipo</th><th>PJ</th><th>Gol</th><th>Asi</th><th>MVP</th></tr></thead><tbody>${Object.entries(by).map(([k,o])=>`<tr><td class="t">${esc(k)}</td><td>${o.pj}</td><td>${o.g}</td><td>${o.a}</td><td>${o.f}</td></tr>`).join('')}</tbody></table>
+   <h3>Sus partidos</h3>${ms.map(({m,s,f})=>{ const c=[+s?.g?plural(+s.g,'gol','goles'):'',+s?.a?plural(+s.a,'asistencia','asistencias'):'',f?'MVP':''].filter(Boolean).join(' · ')||'Jugó', r=+m.gf>+m.gc?'w':+m.gf<+m.gc?'l':''; return `<div class="match" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${esc(teamOf(m))} vs ${esc(m.rival)}</b><div class="when">${esc(when(m))}${m.tipo==='amistoso'?' · Amistoso':''}</div><div class="sub">${c}</div></div><span class="score ${r}">${+m.gf||0}-${+m.gc||0}</span></div>`; }).join('')}`:''}
+   <p class="note">Solo cuentan los partidos que tienen informe en Discord. Puede haber jugado más.</p>`;
+  const d=$('ficha'); if(!d.open) d.showModal(); d.scrollTop=0;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-p]'); if(b){ openPlayer(b.dataset.p); return; }
+  if(e.target.id==='f-close'||e.target===$('ficha')) $('ficha').close();
+});
+$('pfilter').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.pf=b.dataset.f;renderPlayers();}});
+$('p-q').addEventListener('input',e=>{S.q=e.target.value;renderPlayers();});
+
+function msg(t){ $('msgbox').innerHTML = t ? `<div class="warn">${t}</div>` : ''; }
+
+/* ---------- datos: data.json ---------- */
+fetch('data.json',{cache:'no-store'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(d=>{
+  d.ligas=Array.isArray(d.ligas)?d.ligas:[]; d.jugadores=Array.isArray(d.jugadores)?d.jugadores:[]; d.partidos=Array.isArray(d.partidos)?d.partidos:[];
+  S.D=d;
+  document.querySelector('.top h1').textContent=club();
+  document.title=club();
+  if(d.actualizado){ const a=new Date(d.actualizado+'T12:00:00'); if(!isNaN(a)) $('pie').textContent=club()+' · Haxball · Datos actualizados el '+a.toLocaleDateString('es-PE',{day:'numeric',month:'long',year:'numeric'}); }
+  if(d.ejemplo) msg('Estos son datos de ejemplo. Los jugadores, partidos y resultados reales se cargan después.');
+  if(typeof d.club?.discord==='string' && /^https:\/\//.test(d.club.discord)){ const a=$('discord'); a.href=d.club.discord; a.classList.remove('hide'); }
+  render();
+}).catch(()=>{ $('next').innerHTML='<div class="vs">No se pudieron cargar los datos</div>'; msg('No se pudieron cargar los datos del club. Vuelve a abrir la página.'); });
+
+}
+</script>
+</body>
+</html>
