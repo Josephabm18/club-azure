@@ -110,6 +110,9 @@
   {"id":"tzkai","nick":"TzKai 💢"},
   {"id":"arshaluv","nick":"Arshaluv"}
  ],
+ "ajustes": [
+  {"jugador":"drean","puntos":-10,"fecha":"2026-12-27"}
+ ],
  "partidos": [
   {"id":"p-cu15","tipo":"oficial","liga":"l1m","jornada":"Fecha 15","rival":"Melgar","fecha":"2026-12-28T19:00:00-05:00","jugado":false},
   {"id":"p-ly6","tipo":"oficial","liga":"ligue1","jornada":"Fecha 6","rival":"Paris FC","fecha":"2026-12-28T20:00:00-05:00","jugado":false},

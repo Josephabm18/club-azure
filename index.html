@@ -166,7 +166,7 @@ footer{margin:40px 0 24px;font-size:13px;color:var(--mut)}
   <div class="seg" id="rfilter"></div>
   <p class="note">Balón de Oro: 3 puntos por gol, 2 por asistencia, 5 por ser figura y 1 por partido jugado. Cuentan los partidos que tienen informe con goles y asistencias en Discord. Solo salen jugadores del club, no los que jugaron de paso.</p>
   <div class="grid2">
-   <div class="card"><h3>Balón de Oro</h3><div id="r-bo"></div></div>
+   <div class="card"><h3>Balón de Oro</h3><div id="r-bo"></div><p class="note" id="r-aj"></p></div>
    <div class="card"><h3>Goleadores</h3><div id="r-g"></div></div>
    <div class="card"><h3>Asistidores</h3><div id="r-a"></div></div>
    <div class="card"><h3>Más veces figura</h3><p class="note">Veces que fue el mejor del partido (MVP).</p><div id="r-n"></div></div>
@@ -269,6 +269,8 @@ function tick(){
 }
 setInterval(tick,1000);
 
+const adj = (id,filter) => filter==='amistoso' ? 0 : (D().ajustes||[]).filter(x=>x.jugador===id).reduce((s,x)=>s+(+x.puntos||0),0);
+const sgn = n => (n>0?'+':'−')+Math.abs(n);
 function stats(filter){
   const T={};
   D().jugadores.forEach(p=>T[p.id]={id:p.id,g:0,a:0,pj:0,mvp:0,nsum:0,nc:0});
@@ -280,7 +282,7 @@ function stats(filter){
     });
     if(m.figura&&T[m.figura]) T[m.figura].mvp++;
   });
-  return Object.values(T).map(t=>({...t,bo:t.g*3+t.a*2+t.mvp*5+t.pj,avg:t.nc?t.nsum/t.nc:0}));
+  return Object.values(T).map(t=>({...t,aj:adj(t.id,filter),bo:t.g*3+t.a*2+t.mvp*5+t.pj+adj(t.id,filter),avg:t.nc?t.nsum/t.nc:0}));
 }
 function rankList(rows,key,fmt,max=10){
   rows=rows.filter(r=>r[key]>0).sort((a,b)=>b[key]-a[key]||b.bo-a.bo).slice(0,max);
@@ -320,6 +322,8 @@ function render(){
   const rf=S.rf, st=stats(rf);
   $('rfilter').innerHTML=[['todos','Todos los partidos'],['oficial','Solo oficiales'],['amistoso','Solo amistosos']].map(([k,l])=>`<button data-f="${k}" aria-pressed="${k===rf}">${l}</button>`).join('');
   $('r-bo').innerHTML=rankList(st,'bo',r=>r.bo+' pts');
+  const aj=st.filter(r=>r.aj);
+  $('r-aj').textContent=aj.length?'Ajuste de la directiva: '+aj.map(r=>plName(r.id)+' '+sgn(r.aj)+' pts').join(', ')+'.':'';
   $('r-g').innerHTML=rankList(st,'g',r=>r.g);
   $('r-a').innerHTML=rankList(st,'a',r=>r.a);
   $('r-n').innerHTML=rankList(st,'mvp',r=>r.mvp);
@@ -348,7 +352,7 @@ function openPlayer(id){
   $('f-body').innerHTML=`<div class="dhead"><h2 id="f-nick">${esc(p.nick)}</h2><button class="ghost" id="f-close">Cerrar</button></div>
    ${(p.roles||[]).length?`<p class="sub" style="margin:4px 0 0">${esc(p.roles.join(' · '))}</p>`:''}
    <div class="nums"><div><b>${t.g}</b><span>goles</span></div><div><b>${t.a}</b><span>asist.</span></div><div><b>${t.mvp}</b><span>MVP</span></div><div><b>${t.pj}</b><span>partidos</span></div></div>
-   ${t.bo?`<p style="margin:0"><b>${rank}.º en el Balón de Oro</b> con ${t.bo} puntos.</p>`:''}
+   ${t.bo?`<p style="margin:0"><b>${rank}.º en el Balón de Oro</b> con ${t.bo} puntos${t.aj?` (incluye ajuste de la directiva: ${sgn(t.aj)})`:''}.</p>`:''}
    <h3>Equipos donde juega</h3>
    ${lgs.length?`<table><tbody>${lgs.map(l=>`<tr><td class="t"><b>${esc(l.equipo)}</b></td><td class="t">${esc(l.nombre)}</td></tr>`).join('')}</tbody></table>`:empty('No está en ninguna plantilla de liga ahora.')}
    ${ms.length?`<h3>Números por equipo</h3><table><thead><tr><th class="t">Equipo</th><th>PJ</th><th>Gol</th><th>Asi</th><th>MVP</th></tr></thead><tbody>${Object.entries(by).map(([k,o])=>`<tr><td class="t">${esc(k)}</td><td>${o.pj}</td><td>${o.g}</td><td>${o.a}</td><td>${o.f}</td></tr>`).join('')}</tbody></table>
