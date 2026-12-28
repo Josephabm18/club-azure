@@ -1,6 +1,6 @@
 {
  "ejemplo": false,
- "actualizado": "2026-12-26",
+ "actualizado": "2026-12-27",
  "club": {"nombre": "Real Club Azure", "deporte": "Haxball", "discord": ""},
  "ligas": [
   {"id": "l1m", "nombre": "L1M · Liga 1 Max", "equipo": "Cusco FC",
@@ -41,9 +41,9 @@
     {"equipo":"Bournemouth","pj":19,"g":11,"e":2,"p":6,"gf":68,"gc":51},
     {"equipo":"Crystal Palace","pj":19,"g":11,"e":2,"p":6,"gf":44,"gc":43},
     {"equipo":"Burnley","pj":19,"g":10,"e":3,"p":6,"gf":55,"gc":30},
-    {"equipo":"Aston Villa","pj":18,"g":9,"e":3,"p":6,"gf":67,"gc":54},
+    {"equipo":"Aston Villa","pj":19,"g":9,"e":3,"p":7,"gf":67,"gc":57},
     {"equipo":"Sunderland","pj":19,"g":9,"e":0,"p":10,"gf":56,"gc":49},
-    {"equipo":"Cardiff City","pj":18,"g":6,"e":0,"p":12,"gf":37,"gc":56},
+    {"equipo":"Cardiff City","pj":19,"g":7,"e":0,"p":12,"gf":40,"gc":56},
     {"equipo":"Everton","pj":19,"g":5,"e":3,"p":11,"gf":35,"gc":61},
     {"equipo":"Brentford","pj":19,"g":4,"e":5,"p":10,"gf":28,"gc":51},
     {"equipo":"Watford","pj":19,"g":5,"e":1,"p":13,"gf":28,"gc":77},
@@ -111,17 +111,14 @@
   {"id":"arshaluv","nick":"Arshaluv"}
  ],
  "partidos": [
-  {"id":"p-ly5","tipo":"oficial","liga":"ligue1","jornada":"Fecha 5","rival":"Lille","fecha":"2026-12-27T21:30:00-05:00","jugado":false},
-  {"id":"p-cu14","tipo":"oficial","liga":"l1m","jornada":"Fecha 14","rival":"Juan Pablo II","fecha":"2026-12-27T20:00:00-05:00","jugado":false},
   {"id":"p-cu15","tipo":"oficial","liga":"l1m","jornada":"Fecha 15","rival":"Melgar","fecha":"2026-12-28T19:00:00-05:00","jugado":false},
   {"id":"p-ly6","tipo":"oficial","liga":"ligue1","jornada":"Fecha 6","rival":"Paris FC","fecha":"2026-12-28T20:00:00-05:00","jugado":false},
   {"id":"p-mu20","tipo":"oficial","liga":"plf","jornada":"Fecha 20","rival":"Aston Villa","fecha":"2026-12-28T20:30:00-05:00","jugado":false},
   {"id":"p-bo9","tipo":"oficial","liga":"sra","jornada":"Fecha 9","rival":"Juventus","fecha":"","jugado":false},
-  {"id":"p-bo10","tipo":"oficial","liga":"sra","jornada":"Fecha 10","rival":"Atalanta","fecha":"","jugado":false},
-  {"id":"p-bo11","tipo":"oficial","liga":"sra","jornada":"Fecha 11","rival":"Fiorentina","fecha":"","jugado":false},
   {"id":"p-mu21","tipo":"oficial","liga":"plf","jornada":"Fecha 21","rival":"Burnley","fecha":"","jugado":false},
   {"id":"p-mu22","tipo":"oficial","liga":"plf","jornada":"Fecha 22","rival":"Sheffield United","fecha":"","jugado":false},
 
+  {"id":"ly5","tipo":"oficial","liga":"ligue1","jornada":"Fecha 5","rival":"Lille","fecha":"2026-12-27T21:49:00-05:00","precision":"dia","jugado":true,"gf":11,"gc":4,"figura":"d4","stats":[{"jugador":"d4","g":4,"a":2},{"jugador":"yajusbe","g":2,"a":2},{"jugador":"guncito","g":1,"a":1},{"jugador":"drean","g":1,"a":0},{"jugador":"siel","g":0,"a":1},{"jugador":"janko","g":0,"a":1},{"jugador":"llalli","g":0,"a":1},{"jugador":"fulbo","g":0,"a":0}]},
   {"id":"ly4","tipo":"oficial","liga":"ligue1","jornada":"Fecha 4","rival":"Stade Rennais","fecha":"2026-12-26T21:25:00-05:00","precision":"dia","jugado":true,"gf":8,"gc":1,"figura":"renfra","stats":[{"jugador":"renfra","g":3,"a":2},{"jugador":"fulbo","g":2,"a":2},{"jugador":"d4","g":1,"a":2},{"jugador":"drean","g":1,"a":1},{"jugador":"guncito","g":1,"a":0},{"jugador":"aless","g":0,"a":1},{"jugador":"elias","g":0,"a":0}]},
   {"id":"ly3","tipo":"oficial","liga":"ligue1","jornada":"Fecha 3","rival":"Olympique de Marseille","fecha":"2026-12-23T21:42:00-05:00","precision":"dia","jugado":true,"gf":9,"gc":2,"figura":"drean","stats":[{"jugador":"drean","g":5,"a":0},{"jugador":"renfra","g":3,"a":3},{"jugador":"guncito","g":0,"a":2},{"jugador":"lurze","g":0,"a":1},{"jugador":"goen","g":0,"a":1},{"jugador":"llalli","g":0,"a":0}]},
   {"id":"ly2","tipo":"oficial","liga":"ligue1","jornada":"Fecha 2","rival":"Montpellier","fecha":"2026-12-20T20:30:00-05:00","precision":"jornada","jugado":true,"gf":2,"gc":3,"figura":"","stats":[]},
@@ -147,6 +144,7 @@
   {"id":"mu2","tipo":"oficial","liga":"plf","jornada":"Fecha 2","rival":"Brentford","fecha":"2026-09-23T22:18:00-05:00","precision":"dia","jugado":true,"gf":4,"gc":1,"figura":"yajusbe","stats":[{"jugador":"yajusbe","g":1,"a":1},{"jugador":"fulbo","g":1,"a":0},{"jugador":"Nosejugar","g":1,"a":0},{"jugador":"negro","g":1,"a":0},{"jugador":"guncito","g":0,"a":1},{"jugador":"renfra","g":0,"a":1}]},
   {"id":"mu1","tipo":"oficial","liga":"plf","jornada":"Fecha 1","rival":"Cardiff City","fecha":"2026-09-16T21:26:00-05:00","precision":"dia","jugado":true,"gf":3,"gc":2,"figura":"renfra","stats":[{"jugador":"yajusbe","g":2,"a":0},{"jugador":"renfra","g":1,"a":2},{"jugador":"negro","g":0,"a":1},{"jugador":"fulbo","g":0,"a":0}]},
 
+  {"id":"cu14","tipo":"oficial","liga":"l1m","jornada":"Fecha 14","rival":"Juan Pablo II","fecha":"2026-12-27T20:20:00-05:00","precision":"dia","jugado":true,"gf":7,"gc":1,"figura":"siel","stats":[{"jugador":"siel","g":1,"a":1},{"jugador":"elias","g":1,"a":0},{"jugador":"TzLamine","g":0,"a":1},{"jugador":"lomo","g":0,"a":0},{"jugador":"llalli","g":0,"a":0}]},
   {"id":"cu13","tipo":"oficial","liga":"l1m","jornada":"Fecha 13 (WO)","rival":"Sport Boys","fecha":"2026-12-26T20:00:00-05:00","precision":"dia","jugado":true,"gf":3,"gc":0,"figura":"","stats":[]},
   {"id":"cu12","tipo":"oficial","liga":"l1m","jornada":"Fecha 12","rival":"Deportivo Garcilaso","fecha":"2026-12-21T20:08:00-05:00","precision":"dia","jugado":true,"gf":3,"gc":8,"figura":"","stats":[{"jugador":"X|LK","g":2,"a":1},{"jugador":"siel","g":1,"a":0},{"jugador":"guncito","g":0,"a":1},{"jugador":"aless","g":0,"a":0},{"jugador":"llalli","g":0,"a":0},{"jugador":"fulbo","g":0,"a":0},{"jugador":"mzcx","g":0,"a":0}]},
   {"id":"cu11","tipo":"oficial","liga":"l1m","jornada":"Fecha 11","rival":"Deportivo Garcilaso","fecha":"2026-12-20T23:03:00-05:00","precision":"dia","jugado":true,"gf":4,"gc":5,"figura":"","stats":[{"jugador":"elias","g":2,"a":1},{"jugador":"yajusbe","g":1,"a":2},{"jugador":"siel","g":1,"a":0},{"jugador":"aless","g":0,"a":0},{"jugador":"llalli","g":0,"a":0}]},
@@ -161,6 +159,8 @@
   {"id":"cu2","tipo":"oficial","liga":"l1m","jornada":"Fecha 2","rival":"Deportivo Municipal","fecha":"2026-11-24T20:30:00-05:00","precision":"jornada","jugado":true,"gf":0,"gc":3,"figura":"","stats":[]},
   {"id":"cu1","tipo":"oficial","liga":"l1m","jornada":"Fecha 1","rival":"Sporting Cristal","fecha":"2026-11-23T20:38:00-05:00","precision":"dia","jugado":true,"gf":0,"gc":7,"figura":"","stats":[]},
 
+  {"id":"bo10","tipo":"oficial","liga":"sra","jornada":"Fecha 10","rival":"Atalanta","fecha":"2026-12-27T21:14:00-05:00","precision":"dia","jugado":true,"gf":1,"gc":5,"figura":"","stats":[{"jugador":"fulbo","g":1,"a":0},{"jugador":"drean","g":0,"a":1},{"jugador":"aless","g":0,"a":0},{"jugador":"yajusbe","g":0,"a":0},{"jugador":"guncito","g":0,"a":0}]},
+  {"id":"bo11","tipo":"oficial","liga":"sra","jornada":"Fecha 11","rival":"Fiorentina","fecha":"2026-12-27T19:56:00-05:00","precision":"dia","jugado":true,"gf":1,"gc":3,"figura":"","stats":[{"jugador":"fulbo","g":1,"a":0},{"jugador":"armitx","g":0,"a":1},{"jugador":"mzcx","g":0,"a":0},{"jugador":"drean","g":0,"a":0},{"jugador":"aless","g":0,"a":0},{"jugador":"guncito","g":0,"a":0},{"jugador":"siel","g":0,"a":0}]},
   {"id":"bo8","tipo":"oficial","liga":"sra","jornada":"Fecha 8","rival":"Roma","fecha":"2026-12-17T21:00:00-05:00","precision":"jornada","jugado":true,"gf":0,"gc":3,"figura":"","stats":[]},
   {"id":"bo7","tipo":"oficial","liga":"sra","jornada":"Fecha 7","rival":"Lecce","fecha":"2026-12-16T21:00:00-05:00","precision":"jornada","jugado":true,"gf":0,"gc":3,"figura":"","stats":[]},
   {"id":"bo6","tipo":"oficial","liga":"sra","jornada":"Fecha 6","rival":"Udinese","fecha":"2026-12-10T21:00:00-05:00","precision":"jornada","jugado":true,"gf":0,"gc":0,"figura":"","stats":[]},
