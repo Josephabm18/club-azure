@@ -1,10 +1,10 @@
 {
  "ejemplo": false,
- "actualizado": "2026-12-30",
+ "actualizado": "2026-12-31",
  "club": {"nombre": "Real Club Azure", "deporte": "Haxball", "discord": ""},
  "ligas": [
   {"id": "l1m", "nombre": "L1M · Liga 1 Max", "equipo": "Cusco FC",
-   "plantilla": ["fulbo","elias","aless","yajusbe","isk","dealexandro","abvoner","lurze","guncito","drean","llalli","siel","lomo","aldair","goen","ivo","janko","kevin","miguelito","mzcx","ninjin","piero","renfra","tano"],
+   "plantilla": ["fulbo","elias","aless","yajusbe","isk","dealexandro","abvoner","lurze","guncito","drean","llalli","siel","lomo","aldair","goen","ivo","janko","kevin","miguelito","mzcx","ninjin","piero","renfra","tano","foseta"],
    "tabla": [
     {"equipo":"Sporting Cristal","pj":13,"g":11,"e":1,"p":1,"gf":63,"gc":28},
     {"equipo":"Cienciano","pj":13,"g":10,"e":1,"p":2,"gf":70,"gc":25},
@@ -108,7 +108,7 @@
   {"id":"tano","nick":"TanoAlejo"},
   {"id":"twist","nick":"twist"},
   {"id":"tzkai","nick":"TzKai 💢"},
-  {"id":"arshaluv","nick":"Arshaluv"}
+  {"id":"arshaluv","nick":"Arshaluv"}, {"id":"foseta","nick":"fosetaa","roles":[]}
  ],
  "ajustes": [
   {"jugador":"drean","puntos":-10,"fecha":"2026-12-27"},
@@ -150,7 +150,7 @@
 
   {"id":"cu15","tipo":"oficial","liga":"l1m","jornada":"Fecha 15","rival":"Melgar","fecha":"2026-12-29T19:30:00-05:00","precision":"dia","jugado":true,"gf":3,"gc":1,"figura":"drean","stats":[{"jugador":"drean","g":3,"a":0},{"jugador":"fulbo","g":0,"a":2},{"jugador":"siel","g":0,"a":1},{"jugador":"elias","g":0,"a":0},{"jugador":"guncito","g":0,"a":0},{"jugador":"yajusbe","g":0,"a":0},{"jugador":"dealexandro","g":0,"a":0},{"jugador":"aldair","g":0,"a":0}]},
   {"id":"cu14","tipo":"oficial","liga":"l1m","jornada":"Fecha 14","rival":"Juan Pablo II","fecha":"2026-12-27T20:20:00-05:00","precision":"dia","jugado":true,"gf":7,"gc":1,"figura":"siel","stats":[{"jugador":"siel","g":1,"a":1},{"jugador":"elias","g":1,"a":0},{"jugador":"TzLamine","g":0,"a":1},{"jugador":"lomo","g":0,"a":0},{"jugador":"llalli","g":0,"a":0}]},
-  {"id":"cu13","tipo":"oficial","liga":"l1m","jornada":"Fecha 13 (WO)","rival":"Sport Boys","fecha":"2026-12-26T20:00:00-05:00","precision":"dia","jugado":true,"gf":3,"gc":0,"figura":"","stats":[]},
+  {"id":"cu13","tipo":"oficial","liga":"l1m","jornada":"Fecha 13","rival":"Sport Boys","fecha":"2026-12-30T22:12:00-05:00","precision":"dia","jugado":true,"gf":3,"gc":1,"figura":"renfra","stats":[{"jugador":"drean","g":1,"a":0},{"jugador":"renfra","g":1,"a":1},{"jugador":"lurze","g":1,"a":0},{"jugador":"fulbo","g":0,"a":2},{"jugador":"foseta","g":0,"a":0},{"jugador":"yajusbe","g":0,"a":0},{"jugador":"guncito","g":0,"a":0},{"jugador":"janko","g":0,"a":0},{"jugador":"aldair","g":0,"a":0},{"jugador":"aless","g":0,"a":0},{"jugador":"TzLamine","g":0,"a":0}]},
   {"id":"cu12","tipo":"oficial","liga":"l1m","jornada":"Fecha 12","rival":"Deportivo Garcilaso","fecha":"2026-12-21T20:08:00-05:00","precision":"dia","jugado":true,"gf":3,"gc":8,"figura":"","stats":[{"jugador":"X|LK","g":2,"a":1},{"jugador":"siel","g":1,"a":0},{"jugador":"guncito","g":0,"a":1},{"jugador":"aless","g":0,"a":0},{"jugador":"llalli","g":0,"a":0},{"jugador":"fulbo","g":0,"a":0},{"jugador":"mzcx","g":0,"a":0}]},
   {"id":"cu11","tipo":"oficial","liga":"l1m","jornada":"Fecha 11","rival":"Deportivo Garcilaso","fecha":"2026-12-20T23:03:00-05:00","precision":"dia","jugado":true,"gf":4,"gc":5,"figura":"","stats":[{"jugador":"elias","g":2,"a":1},{"jugador":"yajusbe","g":1,"a":2},{"jugador":"siel","g":1,"a":0},{"jugador":"aless","g":0,"a":0},{"jugador":"llalli","g":0,"a":0}]},
   {"id":"cu10","tipo":"oficial","liga":"l1m","jornada":"Fecha 10","rival":"Alianza Atlético","fecha":"2026-12-14T20:00:00-05:00","precision":"jornada","jugado":true,"gf":3,"gc":3,"figura":"","stats":[]},
